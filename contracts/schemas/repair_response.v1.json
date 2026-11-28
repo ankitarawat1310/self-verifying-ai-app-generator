@@ -1,0 +1,48 @@
+{
+  "properties": {
+    "changed_files": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Changed Files",
+      "type": "array"
+    },
+    "files": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "New full content of each changed file",
+      "title": "Files",
+      "type": "object"
+    },
+    "rationale": {
+      "maxLength": 2000,
+      "title": "Rationale",
+      "type": "string"
+    },
+    "model": {
+      "title": "Model",
+      "type": "string"
+    },
+    "tokens": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Tokens"
+    }
+  },
+  "required": [
+    "changed_files",
+    "files",
+    "rationale",
+    "model"
+  ],
+  "title": "RepairResponse",
+  "type": "object"
+}

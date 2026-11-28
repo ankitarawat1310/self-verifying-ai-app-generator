@@ -1,0 +1,139 @@
+{
+  "description": "One step in a run, as shown in the Thinking panel.\n\nRequired fields follow the project plan: run ID, stage, agent, status, timestamp, attempt,\nmodel and revision, artifact hash, token count and a short message.",
+  "properties": {
+    "schema_version": {
+      "const": "1",
+      "default": "1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "seq": {
+      "description": "Order of the event inside the run, assigned by the emitter",
+      "minimum": 0,
+      "title": "Seq",
+      "type": "integer"
+    },
+    "stage": {
+      "enum": [
+        "queued",
+        "architect",
+        "test_writer",
+        "db_builder",
+        "backend_builder",
+        "frontend_builder",
+        "gate",
+        "triage",
+        "repair",
+        "critic",
+        "package",
+        "done"
+      ],
+      "title": "Stage",
+      "type": "string"
+    },
+    "agent": {
+      "title": "Agent",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "started",
+        "progress",
+        "succeeded",
+        "failed",
+        "blocked"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "ts": {
+      "format": "date-time",
+      "title": "Ts",
+      "type": "string"
+    },
+    "attempt": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Attempt",
+      "type": "integer"
+    },
+    "model": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Model name and revision, e.g. qwen3-coder:30b",
+      "title": "Model"
+    },
+    "artifact_hash": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "sha256 of the artifact this step produced",
+      "title": "Artifact Hash"
+    },
+    "tokens": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Tokens"
+    },
+    "message": {
+      "maxLength": 500,
+      "title": "Message",
+      "type": "string"
+    },
+    "rationale": {
+      "anyOf": [
+        {
+          "maxLength": 2000,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Why the agent decided what it did",
+      "title": "Rationale"
+    },
+    "detail": {
+      "additionalProperties": true,
+      "description": "Tool output, changed files, diffs, checks",
+      "title": "Detail",
+      "type": "object"
+    }
+  },
+  "required": [
+    "run_id",
+    "seq",
+    "stage",
+    "agent",
+    "status",
+    "message"
+  ],
+  "title": "Event",
+  "type": "object"
+}

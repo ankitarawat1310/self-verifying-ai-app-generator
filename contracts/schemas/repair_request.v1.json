@@ -1,0 +1,102 @@
+{
+  "$defs": {
+    "FailureEvidence": {
+      "properties": {
+        "failing_tests": {
+          "description": "pytest node ids that failed",
+          "items": {
+            "type": "string"
+          },
+          "title": "Failing Tests",
+          "type": "array"
+        },
+        "log_excerpt": {
+          "default": "",
+          "description": "Assertion messages and tracebacks",
+          "maxLength": 8000,
+          "title": "Log Excerpt",
+          "type": "string"
+        },
+        "check": {
+          "description": "Gate check that failed, e.g. api_tests or ui_smoke",
+          "title": "Check",
+          "type": "string"
+        }
+      },
+      "required": [
+        "check"
+      ],
+      "title": "FailureEvidence",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "contract_sha256": {
+      "title": "Contract Sha256",
+      "type": "string"
+    },
+    "snapshot_hash": {
+      "description": "build hash of the failing app snapshot",
+      "title": "Snapshot Hash",
+      "type": "string"
+    },
+    "language": {
+      "enum": [
+        "python",
+        "typescript"
+      ],
+      "title": "Language",
+      "type": "string"
+    },
+    "permitted_paths": {
+      "description": "Only these files may be changed",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Permitted Paths",
+      "type": "array"
+    },
+    "files": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Current content of the permitted files",
+      "title": "Files",
+      "type": "object"
+    },
+    "context_files": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Read-only context, e.g. the contract and the failing tests",
+      "title": "Context Files",
+      "type": "object"
+    },
+    "failure": {
+      "$ref": "#/$defs/FailureEvidence"
+    },
+    "remaining_budget": {
+      "description": "Repair rounds left after this one",
+      "minimum": 0,
+      "title": "Remaining Budget",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "run_id",
+    "contract_sha256",
+    "snapshot_hash",
+    "language",
+    "permitted_paths",
+    "files",
+    "failure",
+    "remaining_budget"
+  ],
+  "title": "RepairRequest",
+  "type": "object"
+}
