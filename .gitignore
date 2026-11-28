@@ -1,64 +1,39 @@
-# --- Python ---
 __pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
+*.pyc
 .venv/
 venv/
-env/
-ENV/
 *.egg-info/
-.eggs/
-dist/
-build/
-pip-wheel-metadata/
-.mypy_cache/
-.ruff_cache/
-.pytype/
-.coverage
-.coverage.*
-htmlcov/
-.tox/
-.nox/
-
-# --- Tests / property tools ---
 .pytest_cache/
-.hypothesis/
-
-# --- Secrets & local env (commit .env.example only) ---
-.env
-.env.local
-.env.*.local
-*.pem
-*.key
-
-# --- Node / frontend (console) ---
+.ruff_cache/
 node_modules/
-model1_rag_generator/frontend/dist/
-.vite/
-*.tsbuildinfo
-
-# --- SVAGA 3.0 runtime outputs ---
-results/
-output/
+.next/
+dist/
+/runs/
+.cache/
+.env
 *.zip
+mlruns/
+mlflow.db
+*.tsbuildinfo
+/data/
 
-# --- RAG vector store (rebuild: python -m model1_rag_generator.backend.app.ingest) ---
-model1_rag_generator/backend/chroma_db/
-**/chroma_db/
+# Retain small source-controlled test fixtures.
+!orchestrator/tests/data/
+!orchestrator/tests/data/**
 
-# --- Logs & OS junk ---
-*.log
-logs/
-.DS_Store
-Thumbs.db
-desktop.ini
+/.venv-export/
 
-# --- IDE (optional local) ---
-.idea/
-.vscode/
-*.swp
-*~
-# M1 embedding cache (rebuilt automatically)
-model1_rag_generator/backend/rag_index/
+/tools/llama.cpp/
+
+/exports/
+
+# Model weights and training checkpoints stay out of git
+/adapters/
+*.safetensors
+*.gguf
+*.pt
+*.pth
+*.bin
+
+# Model files copied onto the server for Ollama
+/deploy/models/
