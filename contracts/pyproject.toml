@@ -1,0 +1,16 @@
+[project]
+name = "svaga-contracts"
+version = "1.0.0"
+description = "Shared, versioned interfaces for SVAGA: events, app contract, repair API, bundle manifest"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.6"]
+
+[project.optional-dependencies]
+test = ["pytest", "openapi-spec-validator", "sqlglot"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["svaga_contracts*"]

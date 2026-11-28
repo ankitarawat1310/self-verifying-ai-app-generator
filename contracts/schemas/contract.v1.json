@@ -1,0 +1,250 @@
+{
+  "$defs": {
+    "AcceptanceRule": {
+      "properties": {
+        "id": {
+          "pattern": "^AC-\\d{1,3}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "api",
+            "ui"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 300,
+          "minLength": 5,
+          "title": "Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "description"
+      ],
+      "title": "AcceptanceRule",
+      "type": "object"
+    },
+    "AppSpec": {
+      "properties": {
+        "app_name": {
+          "maxLength": 60,
+          "minLength": 2,
+          "title": "App Name",
+          "type": "string"
+        },
+        "summary": {
+          "maxLength": 400,
+          "minLength": 5,
+          "title": "Summary",
+          "type": "string"
+        },
+        "entities": {
+          "items": {
+            "$ref": "#/$defs/EntitySpec"
+          },
+          "maxItems": 4,
+          "minItems": 1,
+          "title": "Entities",
+          "type": "array"
+        },
+        "acceptance": {
+          "items": {
+            "$ref": "#/$defs/AcceptanceRule"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Acceptance",
+          "type": "array"
+        },
+        "theme": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Theme"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "app_name",
+        "summary",
+        "entities",
+        "acceptance"
+      ],
+      "title": "AppSpec",
+      "type": "object"
+    },
+    "EntitySpec": {
+      "properties": {
+        "name": {
+          "description": "Singular PascalCase name, e.g. Item",
+          "title": "Name",
+          "type": "string"
+        },
+        "plural": {
+          "description": "snake_case plural used for the table and route, e.g. items",
+          "title": "Plural",
+          "type": "string"
+        },
+        "fields": {
+          "items": {
+            "$ref": "#/$defs/FieldSpec"
+          },
+          "maxItems": 15,
+          "minItems": 1,
+          "title": "Fields",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "plural",
+        "fields"
+      ],
+      "title": "EntitySpec",
+      "type": "object"
+    },
+    "FieldSpec": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "string",
+            "text",
+            "integer",
+            "number",
+            "boolean",
+            "date",
+            "datetime"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "required": {
+          "default": true,
+          "title": "Required",
+          "type": "boolean"
+        },
+        "unique": {
+          "default": false,
+          "title": "Unique",
+          "type": "boolean"
+        },
+        "minimum": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Lowest allowed value for integer or number fields",
+          "title": "Minimum"
+        }
+      },
+      "required": [
+        "name",
+        "type"
+      ],
+      "title": "FieldSpec",
+      "type": "object"
+    },
+    "Theme": {
+      "description": "Colours the request asks for. Applied by the Frontend agent; never tested, because tests check behaviour.",
+      "properties": {
+        "background": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Background"
+        },
+        "primary": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Primary"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Text"
+        }
+      },
+      "title": "Theme",
+      "type": "object"
+    }
+  },
+  "description": "The frozen contract. Repairs may never change it; a new contract means a new version.",
+  "properties": {
+    "version": {
+      "const": "1",
+      "default": "1",
+      "title": "Version",
+      "type": "string"
+    },
+    "spec": {
+      "$ref": "#/$defs/AppSpec"
+    },
+    "openapi": {
+      "additionalProperties": true,
+      "title": "Openapi",
+      "type": "object"
+    },
+    "ddl": {
+      "title": "Ddl",
+      "type": "string"
+    },
+    "ui": {
+      "additionalProperties": true,
+      "description": "data-testid conventions shared by the Frontend agent and the Test writer",
+      "title": "Ui",
+      "type": "object"
+    },
+    "sha256": {
+      "title": "Sha256",
+      "type": "string"
+    }
+  },
+  "required": [
+    "spec",
+    "openapi",
+    "ddl",
+    "ui",
+    "sha256"
+  ],
+  "title": "Contract",
+  "type": "object"
+}
