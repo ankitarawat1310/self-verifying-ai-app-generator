@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "backend_build",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "frontend_build",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "migrate",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "contract",
+      "passed": true,
+      "detail": "12/12 passed"
+    },
+    {
+      "name": "api_tests",
+      "passed": true,
+      "detail": "9/9 passed"
+    },
+    {
+      "name": "ui_smoke",
+      "passed": true,
+      "detail": "2/2 passed"
+    }
+  ],
+  "failures": [],
+  "infra_error": null,
+  "flaky": []
+}
