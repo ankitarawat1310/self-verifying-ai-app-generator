@@ -1,0 +1,11 @@
+{
+  "label": "seed-v2-sql",
+  "n": 14,
+  "parsed_rate": 1.0,
+  "changed_rate": 1.0,
+  "ast_exact_rate": 0.8571,
+  "mean_tokens": 859.9,
+  "mean_seconds": 5.9,
+  "errors": 0,
+  "check_pass_rate": 1.0
+}

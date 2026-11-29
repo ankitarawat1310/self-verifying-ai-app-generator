@@ -1,0 +1,10 @@
+{
+  "label": "svaga-repair-seed",
+  "n": 300,
+  "parsed_rate": 0.9967,
+  "changed_rate": 0.9967,
+  "ast_exact_rate": 0.3733,
+  "mean_tokens": 1599.4,
+  "mean_seconds": 7.6,
+  "errors": 0
+}

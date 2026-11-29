@@ -1,0 +1,18 @@
+# Exact versions from the machine that trained qwen2.5-coder-7b (Python 3.13.9, Windows 11, RTX 5080 Laptop).
+# Same versions on every training machine keep the five runs comparable.
+# Install torch FIRST from the PyTorch index (see the guide), then: pip install -r requirements-train.txt
+transformers==5.23.0
+peft==0.21.3
+accelerate==1.15.0
+bitsandbytes==0.50.2
+datasets==5.2.0
+huggingface_hub==2.4.0
+tokenizers==0.23.3
+safetensors==0.8.0
+mlflow==3.18.0
+pyarrow==26.0.1
+numpy==2.5.5
+sentencepiece==0.2.3
+protobuf==7.36.2
+jinja2==3.1.6
+psutil==7.2.2

@@ -1,0 +1,24 @@
+{
+  "run_id": "status-code",
+  "contract_sha256": "smoke",
+  "snapshot_hash": "smoke",
+  "language": "python",
+  "permitted_paths": [
+    "backend/app/routes.py (function create_items)",
+    "backend/app/routes.py"
+  ],
+  "files": {
+    "backend/app/routes.py (function create_items)": "@router.post(\"/api/items\", status_code=200)\ndef create_items(body: dict) -> dict:\n    return repository.create_item(body)\n"
+  },
+  "context_files": {
+    "backend/app/routes.py (imports)": "from fastapi import APIRouter, status\nfrom . import repository\nrouter = APIRouter()"
+  },
+  "failure": {
+    "failing_tests": [
+      "test_create_item_returns_201"
+    ],
+    "log_excerpt": "Issue report:\nPOST /api/items with valid name and quantity must create an item and return HTTP 201. It returns HTTP 200. AssertionError: assert 200 == 201",
+    "check": "api_tests"
+  },
+  "remaining_budget": 1
+}

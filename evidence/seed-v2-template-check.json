@@ -1,0 +1,6 @@
+{
+  "model": "svaga-repair-seed-v2",
+  "hf_prompt_tokens": 21,
+  "ollama_prompt_tokens": 21,
+  "template_matches": true
+}

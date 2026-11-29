@@ -1,0 +1,22 @@
+{
+  "run_id": "sql-placeholders",
+  "contract_sha256": "smoke",
+  "snapshot_hash": "pre-gate",
+  "language": "python",
+  "permitted_paths": [
+    "backend/app/repository.py (function update_item)",
+    "backend/app/repository.py"
+  ],
+  "files": {
+    "backend/app/repository.py (function update_item)": "def update_item(id: int, data: dict) -> dict | None:\n    with get_conn() as conn:\n        return conn.execute(\"UPDATE items SET name = %(name)s, quantity = %(quantity)s WHERE id = %s RETURNING *\", (id,) + tuple(data.values())).fetchone()\n"
+  },
+  "context_files": {
+    "backend/app/repository.py (outline of the rest of the file)": "from .db import get_conn\ndef list_items() -> list[dict]: ...\ndef get_item(id: int) -> dict | None: ...\ndef create_item(data: dict) -> dict: ...\ndef update_item(id: int, data: dict) -> dict | None: ...\ndef delete_item(id: int) -> bool: ..."
+  },
+  "failure": {
+    "failing_tests": [],
+    "log_excerpt": "Issue report:\nThe generated code was rejected by a pre-gate check before it ran:\nrepository.py lines [26] mix named %(name)s and positional %s placeholders in one statement, which psycopg rejects. Fix every one of these lines: use positional %s for every value, with the values in a tuple in the same order, e.g. conn.execute(\"UPDATE t SET a = %s WHERE id = %s\", (data[\"a\"], id)).\n\nFix update_item so this check passes. Change nothing else.",
+    "check": "pre_gate"
+  },
+  "remaining_budget": 0
+}

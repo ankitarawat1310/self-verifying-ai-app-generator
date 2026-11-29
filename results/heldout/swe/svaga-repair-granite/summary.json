@@ -1,0 +1,10 @@
+{
+  "label": "svaga-repair-granite",
+  "n": 300,
+  "parsed_rate": 0.99,
+  "changed_rate": 0.99,
+  "ast_exact_rate": 0.31,
+  "mean_tokens": 1692.4,
+  "mean_seconds": 8.3,
+  "errors": 0
+}

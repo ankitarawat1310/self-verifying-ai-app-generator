@@ -1,0 +1,35 @@
+[
+  {
+    "model": "qwen2.5-coder-7b",
+    "context": 32768,
+    "format": "trajectories",
+    "n": 300,
+    "p50": 16609,
+    "p90": 35109,
+    "max": 118206,
+    "fits_8k_pct": 10.3,
+    "fits_context_pct": 89.0
+  },
+  {
+    "model": "deepseek-coder-6.7b",
+    "context": 16384,
+    "format": "trajectories",
+    "n": 300,
+    "p50": 20453,
+    "p90": 44040,
+    "max": 154508,
+    "fits_8k_pct": 4.7,
+    "fits_context_pct": 36.0
+  },
+  {
+    "model": "granite-3.3-8b",
+    "context": 131072,
+    "format": "trajectories",
+    "n": 300,
+    "p50": 18582,
+    "p90": 39276,
+    "max": 143609,
+    "fits_8k_pct": 7.7,
+    "fits_context_pct": 99.7
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "label": "svaga-base-deepseek",
+  "n": 300,
+  "parsed_rate": 0.1133,
+  "changed_rate": 0.1133,
+  "ast_exact_rate": 0.0133,
+  "mean_tokens": 2050.8,
+  "mean_seconds": 11.5,
+  "errors": 0
+}

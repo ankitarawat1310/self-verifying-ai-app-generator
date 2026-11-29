@@ -1,0 +1,11 @@
+{
+  "changed_files": [
+    "backend/app/repository.py (function update_item)"
+  ],
+  "files": {
+    "backend/app/repository.py (function update_item)": "def update_item(id: int, data: dict) -> dict | None:\n    with get_conn() as conn:\n        return conn.execute(\"UPDATE items SET name = %s, quantity = %s WHERE id = %s RETURNING *\", (data[\"name\"], data[\"quantity\"], id)).fetchone()\n"
+  },
+  "rationale": "The query mixes named %(name)s and positional %s placeholders, which psycopg rejects. Use positional %s for every value, in the same order as the arguments.",
+  "model": "svaga-repair-seed-v2",
+  "tokens": 679
+}

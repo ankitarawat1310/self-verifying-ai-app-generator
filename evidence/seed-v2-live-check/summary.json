@@ -1,0 +1,18 @@
+[
+  {
+    "case": "status-code",
+    "passed": true,
+    "before_status": 200,
+    "after_status": 201,
+    "model": "svaga-repair-seed-v2",
+    "seconds": 30.7
+  },
+  {
+    "case": "sql-placeholders",
+    "passed": true,
+    "before": "pre-gate rejected",
+    "after": "pre-gate and PostgreSQL update passed",
+    "model": "svaga-repair-seed-v2",
+    "seconds": 37.8
+  }
+]

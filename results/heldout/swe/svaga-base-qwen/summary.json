@@ -1,0 +1,10 @@
+{
+  "label": "svaga-base-qwen",
+  "n": 300,
+  "parsed_rate": 0.9933,
+  "changed_rate": 0.9933,
+  "ast_exact_rate": 0.0467,
+  "mean_tokens": 1667.1,
+  "mean_seconds": 10.7,
+  "errors": 0
+}
