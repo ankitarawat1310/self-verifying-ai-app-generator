@@ -1,0 +1,99 @@
+# SVAGA platform deployment: one GPU VM with Docker (for example an AWS EC2 g6.2xlarge).
+# Ollama runs here on the GPU and serves the local generation model and the fine-tuned repair model;
+# GPT models are reached over the OpenAI API with OPENAI_API_KEY.
+#   cp deploy/.env.example deploy/.env   # fill in secrets
+#   docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build
+name: svaga
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: svaga
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: svaga_platform
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U svaga -d svaga_platform"]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+
+  api:
+    build: {context: .., dockerfile: deploy/api.Dockerfile}
+    environment:
+      SVAGA_DATABASE_URL: postgresql://svaga:${POSTGRES_PASSWORD}@postgres:5432/svaga_platform
+      SVAGA_JWT_SECRET: ${SVAGA_JWT_SECRET:?set SVAGA_JWT_SECRET}
+      SVAGA_COOKIE_SECURE: "1"
+      SVAGA_CORS_ORIGINS: https://${SVAGA_DOMAIN:-localhost}
+      SVAGA_ADMIN_EMAIL: ${SVAGA_ADMIN_EMAIL:-}
+      SVAGA_ADMIN_PASSWORD: ${SVAGA_ADMIN_PASSWORD:-}
+      SVAGA_ALLOW_SIGNUP: ${SVAGA_ALLOW_SIGNUP:-1}
+      SVAGA_WORKERS: ${SVAGA_WORKERS:-1}
+      SVAGA_LLM_BASE_URL: ${SVAGA_LLM_BASE_URL:-http://ollama:11434/v1}
+      SVAGA_LLM_MODEL: ${SVAGA_LLM_MODEL:-svaga-qwen3-coder:30b}
+      SVAGA_LLM_REASONING_EFFORT: ${SVAGA_LLM_REASONING_EFFORT:-low}
+      SVAGA_ENABLED_GENERATION_MODELS: ${SVAGA_ENABLED_GENERATION_MODELS:-}
+      # Hybrid: these agents (architect, test writer, failure judge) use the planner model; leave empty to turn off.
+      SVAGA_PLANNER_MODEL: ${SVAGA_PLANNER_MODEL:-}
+      SVAGA_PLANNER_BASE_URL: ${SVAGA_PLANNER_BASE_URL:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      SVAGA_REPAIR_URL: http://repair:8100
+      SVAGA_PREVIEW: ${SVAGA_PREVIEW:-0}
+      SVAGA_PREVIEW_MINUTES: ${SVAGA_PREVIEW_MINUTES:-45}
+      SVAGA_PREVIEW_HOST: ${SVAGA_DOMAIN:-localhost}
+      # Docker runs the gate's containers next to this one, so run folders must have the same path on the host.
+      SVAGA_RUNS_DIR: /srv/svaga-runs
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /srv/svaga-runs:/srv/svaga-runs
+    depends_on:
+      postgres: {condition: service_healthy}
+      ollama: {condition: service_started}
+    restart: unless-stopped
+
+  repair:
+    build: {context: .., dockerfile: deploy/repair.Dockerfile}
+    environment:
+      REPAIR_LLM_BASE_URL: ${REPAIR_LLM_BASE_URL:-http://ollama:11434/v1}
+      REPAIR_MODEL: ${REPAIR_MODEL:-svaga-repair-seed-v2}
+      REPAIR_MODELS: ${REPAIR_MODELS:-svaga-repair-seed-v2}
+    restart: unless-stopped
+
+  # Model server on this VM's GPU. Never publish port 11434: only the api and repair services reach it.
+  ollama:
+    image: ollama/ollama:latest
+    environment:
+      OLLAMA_KEEP_ALIVE: ${OLLAMA_KEEP_ALIVE:-30m}
+    volumes:
+      - ollama:/root/.ollama
+      - ../ollama:/modelfiles:ro
+      - ./models:/models:ro
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped
+
+  web:
+    build: {context: .., dockerfile: deploy/web.Dockerfile}
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    environment:
+      SVAGA_DOMAIN: ${SVAGA_DOMAIN:-localhost}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on: [api, web]
+    restart: unless-stopped
+
+volumes:
+  pgdata: {}
+  caddy_data: {}
+  ollama: {}

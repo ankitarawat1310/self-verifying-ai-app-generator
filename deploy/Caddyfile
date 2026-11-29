@@ -1,0 +1,17 @@
+# HTTPS with automatic certificates for SVAGA_DOMAIN (use "localhost" for a local test: self-signed).
+{$SVAGA_DOMAIN:localhost} {
+	encode gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Frame-Options "DENY"
+	}
+	handle_path /api/* {
+		# flush_interval -1 streams the Thinking panel's server-sent events without buffering
+		reverse_proxy api:8000 {
+			flush_interval -1
+		}
+	}
+	handle {
+		reverse_proxy web:3000
+	}
+}
