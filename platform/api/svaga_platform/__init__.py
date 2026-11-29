@@ -1,0 +1,1 @@
+"""SVAGA platform API."""
