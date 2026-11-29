@@ -1,0 +1,31 @@
+{
+  "repair_health": {
+    "status": "ok",
+    "model": "svaga-repair-seed-v2",
+    "base_url": "http://localhost:11434/v1"
+  },
+  "repair_models": {
+    "models": [
+      "svaga-repair-seed-v2"
+    ],
+    "default": "svaga-repair-seed-v2"
+  },
+  "api_health": {
+    "status": "ok",
+    "database": true,
+    "workers_alive": 1,
+    "uptime_seconds": 24
+  },
+  "ui_catalog": {
+    "models": [
+      "gpt-5.4-mini"
+    ],
+    "default": "gpt-5.4-mini",
+    "repair_models": [
+      "svaga-repair-seed-v2"
+    ],
+    "repair_default": "svaga-repair-seed-v2",
+    "repair_error": null
+  },
+  "ui_http_status": 200
+}
