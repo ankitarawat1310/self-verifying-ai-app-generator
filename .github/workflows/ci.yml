@@ -1,0 +1,68 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install ruff
+      - run: ruff check .
+
+  python-tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: svaga
+          POSTGRES_PASSWORD: svaga
+          POSTGRES_DB: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U svaga" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      SVAGA_TEST_DATABASE_URL: postgresql://svaga:svaga@localhost:5432/postgres
+      # The end-to-end pipeline test uses the local gate: Postgres, Node, Chrome on the runner.
+      SVAGA_GATE_PG_ADMIN_URL: postgresql://svaga:svaga@localhost:5432/postgres
+      PW_CHROMIUM_PATH: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: pip install -e "contracts[test]" -e "platform/api[test]" -e orchestrator -e ml/repair_api -e ml
+      # The pre-gate TypeScript check compiles generated sections with the web app's TypeScript.
+      - run: npm ci
+        working-directory: platform/web
+      - run: playwright install-deps chromium || true
+      - run: pytest -q contracts/tests platform/api/tests orchestrator/tests ml/repair_api/tests ml/tests
+
+  compose-config:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: POSTGRES_PASSWORD=x SVAGA_JWT_SECRET=y SVAGA_LLM_BASE_URL=http://z docker compose -f deploy/docker-compose.yml config -q
+
+  web-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: platform/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
