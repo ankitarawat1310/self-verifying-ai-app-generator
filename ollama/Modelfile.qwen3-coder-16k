@@ -1,0 +1,5 @@
+# qwen3-coder:30b with a 16K context window. Ollama's default window (4096) is smaller than the
+# builder and repair prompts. The model's native 256K context does not fit in a 16 GB GPU.
+#   ollama create svaga-qwen3-coder:30b -f ollama/Modelfile.qwen3-coder-16k
+FROM qwen3-coder:30b
+PARAMETER num_ctx 16384

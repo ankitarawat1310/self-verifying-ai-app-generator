@@ -1,0 +1,13 @@
+{
+  "changed_files": [
+    "backend/app/repository.py (function create_task)",
+    "backend/app/routes.py (function create_tasks)"
+  ],
+  "files": {
+    "backend/app/routes.py (function create_tasks)": "@router.post(\"/api/tasks\", response_model=Task, status_code=status.HTTP_201_CREATED)\ndef create_tasks(body: TaskCreate) -> dict:\n    try:\n        return repository.create_task(body.model_dump())\n    except psycopg.errors.UniqueViolation as exc:\n        raise HTTPException(status_code=409, detail=\"Unique constraint violated\") from exc\n    except psycopg.errors.CheckViolation as exc:\n        raise HTTPException(status_code=422, detail=\"Check constraint violated\") from exc\n",
+    "backend/app/repository.py (function create_task)": "def create_task(data: dict) -> dict:\n    with get_conn() as conn:\n        with conn.cursor() as cur:\n            cur.execute(\n                \"\"\"\n                INSERT INTO tasks (title, description, priority, completed)\n                VALUES (%s, %s, %s, %s)\n                RETURNING *\n                \"\"\",\n                (\n                    data[\"title\"],\n                    data.get(\"description\"),\n                    data[\"priority\"],\n                    data.get(\"completed\", False),\n                ),\n            )\n            return cur.fetchone()\n"
+  },
+  "rationale": "The function was rewritten with a behaviour change; restored the correct implementation.",
+  "model": "svaga-repair-seed",
+  "tokens": 4606
+}

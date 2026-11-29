@@ -1,0 +1,20 @@
+# Local development services for the SVAGA platform (not for generated apps).
+# docker compose -f docker-compose.dev.yml up -d
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: svaga
+      POSTGRES_PASSWORD: svaga
+      POSTGRES_DB: svaga_platform
+    ports:
+      - "5432:5432"
+    volumes:
+      - svaga_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U svaga -d svaga_platform"]
+      interval: 3s
+      retries: 20
+
+volumes:
+  svaga_pg: {}

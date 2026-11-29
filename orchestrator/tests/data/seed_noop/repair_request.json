@@ -1,0 +1,28 @@
+{
+  "run_id": "saved-default-value-regression",
+  "contract_sha256": "edf91a43845835d9547bc86d39d759bb2115948771ce54e7e118c7e94fee9739",
+  "snapshot_hash": "344c872a1822c8bc07520ba9a23cc8f4f222b451422d0053769890f917df188f",
+  "language": "python",
+  "permitted_paths": [
+    "backend/app/routes.py (function create_tasks)",
+    "backend/app/repository.py (function create_task)",
+    "backend/app/routes.py",
+    "backend/app/repository.py"
+  ],
+  "files": {
+    "backend/app/routes.py (function create_tasks)": "@router.post(\"/api/tasks\", response_model=Task, status_code=status.HTTP_201_CREATED)\ndef create_tasks(body: TaskCreate) -> dict:\n    try:\n        return repository.create_task(body.model_dump())\n    except psycopg.errors.UniqueViolation as exc:\n        raise HTTPException(status_code=409, detail=\"Unique constraint violated\") from exc\n    except psycopg.errors.CheckViolation as exc:\n        raise HTTPException(status_code=422, detail=\"Check constraint violated\") from exc\n",
+    "backend/app/repository.py (function create_task)": "def create_task(data: dict) -> dict:\n    with get_conn() as conn:\n        with conn.cursor() as cur:\n            cur.execute(\n                \"\"\"\n                INSERT INTO tasks (title, description, priority, completed)\n                VALUES (%s, %s, %s, %s)\n                RETURNING *\n                \"\"\",\n                (\n                    data[\"title\"],\n                    data.get(\"description\"),\n                    data[\"priority\"],\n                    data.get(\"completed\", False),\n                ),\n            )\n            return cur.fetchone()\n"
+  },
+  "context_files": {
+    "backend/app/routes.py (outline of the rest of the file)": "from fastapi import APIRouter, HTTPException, Response, status\nimport psycopg\nfrom . import repository\nfrom .schemas import Task, TaskCreate\nrouter = APIRouter()\n@router.get(\"/api/tasks\", response_model=list[Task])\ndef list_tasks() -> list[dict]: ...\n# ... (the function you may change) ...\n@router.get(\"/api/tasks/{id}\", response_model=Task)\ndef get_tasks(id: int) -> dict: ...\n@router.put(\"/api/tasks/{id}\", response_model=Task)\ndef update_tasks(id: int, body: TaskCreate) -> dict: ...\n@router.delete(\"/api/tasks/{id}\", status_code=status.HTTP_204_NO_CONTENT)\ndef delete_tasks(id: int) -> Response: ...",
+    "backend/app/repository.py (outline of the rest of the file)": "from .db import get_conn\ndef list_tasks() -> list[dict]: ...\ndef get_task(id: int) -> dict | None: ...\n# ... (the function you may change) ...\ndef update_task(id: int, data: dict) -> dict | None: ...\ndef delete_task(id: int) -> bool: ..."
+  },
+  "failure": {
+    "failing_tests": [
+      "test_api.py::test_ac_1_create_task_defaults_completed_false"
+    ],
+    "log_excerpt": "Issue report:\ntest_ac_1_create_task_defaults_completed_false fails. Expected behaviour: Creating a task with a valid unique title and a priority from 1 to 3 returns 201 and the created task, and if completed is omitted it defaults to false. Observed: assert None is False\n\nTest output:\nhe created task, and if completed is omitted it defaults to false\"\"\"\n        title = unique(\"Task\")\n        payload = {\n            \"title\": title,\n            \"description\": unique(\"Description\"),\n            \"priority\": 2,\n        }\n    \n        response = api.post(\"/api/tasks\", json=payload)\n    \n        assert response.status_code == 201\n        task = response.json()\n        assert task[\"id\"] > 0\n        assert task[\"title\"] == title\n        assert task[\"description\"] == payload[\"description\"]\n        assert task[\"priority\"] == 2\n>       assert task[\"completed\"] is False\nE       assert None is False\n\ntest_api.py:18: AssertionError\n\n",
+    "check": "api_tests"
+  },
+  "remaining_budget": 1
+}

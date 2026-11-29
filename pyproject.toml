@@ -1,0 +1,15 @@
+# Repo-wide lint settings. Each Python package has its own pyproject for packaging.
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+extend-exclude = ["orchestrator/svaga_orch/template", "legacy", "evidence"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["svaga_contracts", "svaga_orch", "svaga_platform", "svaga_ml", "repair_service"]
