@@ -1,0 +1,10 @@
+{
+  "label": "svaga-base-llama",
+  "n": 300,
+  "parsed_rate": 0.9033,
+  "changed_rate": 0.9033,
+  "ast_exact_rate": 0.03,
+  "mean_tokens": 1668.5,
+  "mean_seconds": 10.8,
+  "errors": 0
+}

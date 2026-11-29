@@ -1,0 +1,10 @@
+{
+  "label": "seed-v2-swe",
+  "n": 300,
+  "parsed_rate": 1.0,
+  "changed_rate": 0.97,
+  "ast_exact_rate": 0.3567,
+  "mean_tokens": 1590.8,
+  "mean_seconds": 7.5,
+  "errors": 0
+}

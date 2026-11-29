@@ -1,0 +1,10 @@
+{
+  "label": "svaga-repair-llama",
+  "n": 300,
+  "parsed_rate": 0.9967,
+  "changed_rate": 0.9967,
+  "ast_exact_rate": 0.3167,
+  "mean_tokens": 1450.8,
+  "mean_seconds": 6.9,
+  "errors": 0
+}

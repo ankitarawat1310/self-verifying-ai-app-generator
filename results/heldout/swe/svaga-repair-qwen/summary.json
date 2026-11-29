@@ -1,0 +1,10 @@
+{
+  "label": "svaga-repair-qwen",
+  "n": 300,
+  "parsed_rate": 0.9933,
+  "changed_rate": 0.9933,
+  "ast_exact_rate": 0.32,
+  "mean_tokens": 1448.5,
+  "mean_seconds": 7.1,
+  "errors": 0
+}

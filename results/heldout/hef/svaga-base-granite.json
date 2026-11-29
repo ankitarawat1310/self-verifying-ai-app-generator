@@ -1,0 +1,996 @@
+{
+  "label": "svaga-base-granite",
+  "served_model": "svaga-base-granite",
+  "dataset": "bigcode/humanevalpack (python, HumanEvalFix)",
+  "dataset_revision": "9a41762f73a8cb23bb5811b73d5aab164efcf378",
+  "n": 164,
+  "fixed": 101,
+  "pass_at_1": 0.616,
+  "errors": 2,
+  "results": [
+    {
+      "task_id": "Python/0",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/1",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/2",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/3",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/4",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/5",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/6",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/7",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/8",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/9",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/10",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/11",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/12",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/13",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/14",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/15",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/16",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/17",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/18",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/19",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/20",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/21",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/22",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/23",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/24",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/25",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/26",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/27",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/28",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/29",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/30",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/31",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/32",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/33",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/34",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/35",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/36",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/37",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/38",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/39",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/40",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/41",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/42",
+      "failed_before": true,
+      "passed_after": false,
+      "error": "Client error '422 Unprocessable Content' for url 'http://localhost:8100/repair'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/422"
+    },
+    {
+      "task_id": "Python/43",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/44",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/45",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/46",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/47",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/48",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/49",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/50",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/51",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/52",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/53",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/54",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/55",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/56",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/57",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/58",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/59",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/60",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/61",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/62",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/63",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/64",
+      "failed_before": true,
+      "passed_after": false,
+      "error": "Client error '422 Unprocessable Content' for url 'http://localhost:8100/repair'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/422"
+    },
+    {
+      "task_id": "Python/65",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/66",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/67",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/68",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/69",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/70",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/71",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/72",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/73",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/74",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/75",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/76",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/77",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/78",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/79",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/80",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/81",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/82",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/83",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/84",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/85",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/86",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/87",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/88",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/89",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/90",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/91",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/92",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/93",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/94",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/95",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/96",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/97",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/98",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/99",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/100",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/101",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/102",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/103",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/104",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/105",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/106",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/107",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/108",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/109",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/110",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/111",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/112",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/113",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/114",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/115",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/116",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/117",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/118",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/119",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/120",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/121",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/122",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/123",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/124",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/125",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/126",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/127",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/128",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/129",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/130",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/131",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/132",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/133",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/134",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/135",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/136",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/137",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/138",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/139",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/140",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/141",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/142",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/143",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/144",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/145",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/146",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/147",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/148",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/149",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/150",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/151",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/152",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/153",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/154",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/155",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/156",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/157",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/158",
+      "failed_before": true,
+      "passed_after": true,
+      "error": null
+    },
+    {
+      "task_id": "Python/159",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/160",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/161",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/162",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    },
+    {
+      "task_id": "Python/163",
+      "failed_before": true,
+      "passed_after": false,
+      "error": null
+    }
+  ]
+}

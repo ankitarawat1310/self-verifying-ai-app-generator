@@ -1,0 +1,11 @@
+{
+  "label": "seed-v2",
+  "n": 15,
+  "parsed_rate": 1.0,
+  "changed_rate": 1.0,
+  "ast_exact_rate": 0.8667,
+  "mean_tokens": 830.2,
+  "mean_seconds": 6.0,
+  "errors": 0,
+  "check_pass_rate": 1.0
+}

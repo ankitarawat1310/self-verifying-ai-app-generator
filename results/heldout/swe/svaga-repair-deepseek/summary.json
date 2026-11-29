@@ -1,0 +1,10 @@
+{
+  "label": "svaga-repair-deepseek",
+  "n": 300,
+  "parsed_rate": 0.9933,
+  "changed_rate": 0.9933,
+  "ast_exact_rate": 0.2833,
+  "mean_tokens": 1862.2,
+  "mean_seconds": 8.3,
+  "errors": 0
+}

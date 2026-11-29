@@ -1,0 +1,435 @@
+{
+  "winner": "seed-coder-8b",
+  "served_as": "svaga-repair-seed-v2",
+  "selected_at": "2026-11-26T22:08:21.728831+00:00",
+  "rule": "held-out SVAGA bugs first (natural pre-gate failures and planted SQL bugs from batch 12-A, never trained on); then no real drop on the planted SWE-smith-style mutation set or the SWE-smith test",
+  "registered": {
+    "name": "svaga-repair",
+    "version": 2,
+    "alias": "champion",
+    "run_id": "19c59e87cbaa49f982192a2e9a89a205"
+  },
+  "adapter": "adapters\\seed-coder-8b-v2\\adapter",
+  "init_adapter": null,
+  "evidence": {
+    "results\\svaga_v2\\seed-v2\\summary.json": {
+      "label": "seed-v2",
+      "n": 15,
+      "parsed_rate": 1.0,
+      "changed_rate": 1.0,
+      "ast_exact_rate": 0.8667,
+      "mean_tokens": 830.2,
+      "mean_seconds": 6.0,
+      "errors": 0,
+      "check_pass_rate": 1.0
+    },
+    "results\\svaga_v2\\seed-v2-sql\\summary.json": {
+      "label": "seed-v2-sql",
+      "n": 14,
+      "parsed_rate": 1.0,
+      "changed_rate": 1.0,
+      "ast_exact_rate": 0.8571,
+      "mean_tokens": 859.9,
+      "mean_seconds": 5.9,
+      "errors": 0,
+      "check_pass_rate": 1.0
+    },
+    "results\\heldout\\seed-v2-swe\\summary.json": {
+      "label": "seed-v2-swe",
+      "n": 300,
+      "parsed_rate": 1.0,
+      "changed_rate": 0.97,
+      "ast_exact_rate": 0.3567,
+      "mean_tokens": 1590.8,
+      "mean_seconds": 7.5,
+      "errors": 0
+    },
+    "runs\\mut2-seed-v2\\summary.json": {
+      "label": "svaga-repair-seed-v2",
+      "set_sha256": "a1dd7f403a8209ae5175034acb315616ea28c2934dd33865f7292abde035a087",
+      "cases": 40,
+      "target_fixed": 38,
+      "repair_success_rate": 0.95,
+      "regressions": 0,
+      "gate_passed": 38,
+      "rejected_patches": 0,
+      "errors": 0,
+      "tokens_per_fix": 3313.9,
+      "seconds_per_fix": 26.2,
+      "by_failed_check": {
+        "api_tests": {
+          "cases": 11,
+          "fixed": 11
+        },
+        "contract": {
+          "cases": 29,
+          "fixed": 27
+        }
+      },
+      "by_strategy": {
+        "func_pm_ctrl_invert_if": {
+          "cases": 7,
+          "fixed": 7
+        },
+        "func_pm_op_change": {
+          "cases": 8,
+          "fixed": 8
+        },
+        "func_pm_op_change_const": {
+          "cases": 6,
+          "fixed": 6
+        },
+        "func_pm_op_swap": {
+          "cases": 7,
+          "fixed": 7
+        },
+        "func_pm_remove_assign": {
+          "cases": 8,
+          "fixed": 8
+        },
+        "func_pm_remove_cond": {
+          "cases": 2,
+          "fixed": 1
+        },
+        "func_pm_remove_wrapper": {
+          "cases": 2,
+          "fixed": 1
+        }
+      },
+      "by_route": {
+        "model under test": {
+          "cases": 40,
+          "fixed": 38,
+          "errors": 0
+        }
+      }
+    },
+    "runs\\pregate-replay\\seed-v2-b12\\summary.json": {
+      "label": "seed-v2",
+      "cases": 10,
+      "fixed": 9,
+      "model": "svaga-repair-seed-v2"
+    }
+  },
+  "previous": {
+    "winner": "seed-coder-8b",
+    "served_as": "svaga-repair-seed",
+    "selected_at": "2026-11-21T13:51:06.840648+00:00",
+    "rule": "most target checks fixed on the mutation set; then most fixes where the localizer sent the broken function; then fewer seconds per fix",
+    "set_sha256": "e225726d224e31977560fe7dede8bb414097614e7eb8d9871da9af5e9109c2e7",
+    "ranking": [
+      {
+        "label": "svaga-repair-seed",
+        "candidate": "seed-coder-8b",
+        "target_fixed": 30,
+        "cases": 40,
+        "fixed_when_localized": 30,
+        "localized_cases": 30,
+        "regressions": 0,
+        "errors": 0,
+        "seconds_per_fix": 33.0,
+        "set_sha256": "e225726d224e31977560fe7dede8bb414097614e7eb8d9871da9af5e9109c2e7",
+        "by_strategy": {
+          "func_pm_ctrl_invert_if": {
+            "cases": 7,
+            "fixed": 7
+          },
+          "func_pm_op_change": {
+            "cases": 8,
+            "fixed": 5
+          },
+          "func_pm_op_change_const": {
+            "cases": 6,
+            "fixed": 6
+          },
+          "func_pm_op_swap": {
+            "cases": 7,
+            "fixed": 0
+          },
+          "func_pm_remove_assign": {
+            "cases": 8,
+            "fixed": 8
+          },
+          "func_pm_remove_cond": {
+            "cases": 2,
+            "fixed": 2
+          },
+          "func_pm_remove_wrapper": {
+            "cases": 2,
+            "fixed": 2
+          }
+        }
+      },
+      {
+        "label": "base-30b",
+        "candidate": null,
+        "target_fixed": 30,
+        "cases": 40,
+        "fixed_when_localized": 26,
+        "localized_cases": 30,
+        "regressions": 0,
+        "errors": 0,
+        "seconds_per_fix": 51.5,
+        "set_sha256": "e225726d224e31977560fe7dede8bb414097614e7eb8d9871da9af5e9109c2e7",
+        "by_strategy": {
+          "func_pm_ctrl_invert_if": {
+            "cases": 7,
+            "fixed": 7
+          },
+          "func_pm_op_change": {
+            "cases": 8,
+            "fixed": 4
+          },
+          "func_pm_op_change_const": {
+            "cases": 6,
+            "fixed": 5
+          },
+          "func_pm_op_swap": {
+            "cases": 7,
+            "fixed": 4
+          },
+          "func_pm_remove_assign": {
+            "cases": 8,
+            "fixed": 8
+          },
+          "func_pm_remove_cond": {
+            "cases": 2,
+            "fixed": 1
+          },
+          "func_pm_remove_wrapper": {
+            "cases": 2,
+            "fixed": 1
+          }
+        }
+      },
+      {
+        "label": "svaga-repair-granite",
+        "candidate": "granite-3.3-8b",
+        "target_fixed": 27,
+        "cases": 40,
+        "fixed_when_localized": 27,
+        "localized_cases": 30,
+        "regressions": 0,
+        "errors": 0,
+        "seconds_per_fix": 35.8,
+        "set_sha256": "e225726d224e31977560fe7dede8bb414097614e7eb8d9871da9af5e9109c2e7",
+        "by_strategy": {
+          "func_pm_ctrl_invert_if": {
+            "cases": 7,
+            "fixed": 7
+          },
+          "func_pm_op_change": {
+            "cases": 8,
+            "fixed": 5
+          },
+          "func_pm_op_change_const": {
+            "cases": 6,
+            "fixed": 6
+          },
+          "func_pm_op_swap": {
+            "cases": 7,
+            "fixed": 0
+          },
+          "func_pm_remove_assign": {
+            "cases": 8,
+            "fixed": 7
+          },
+          "func_pm_remove_cond": {
+            "cases": 2,
+            "fixed": 2
+          },
+          "func_pm_remove_wrapper": {
+            "cases": 2,
+            "fixed": 0
+          }
+        }
+      },
+      {
+        "label": "svaga-repair-qwen",
+        "candidate": null,
+        "target_fixed": 27,
+        "cases": 40,
+        "fixed_when_localized": 26,
+        "localized_cases": 30,
+        "regressions": 0,
+        "errors": 0,
+        "seconds_per_fix": 36.1,
+        "set_sha256": "e225726d224e31977560fe7dede8bb414097614e7eb8d9871da9af5e9109c2e7",
+        "by_strategy": {
+          "func_pm_ctrl_invert_if": {
+            "cases": 7,
+            "fixed": 6
+          },
+          "func_pm_op_change": {
+            "cases": 8,
+            "fixed": 5
+          },
+          "func_pm_op_change_const": {
+            "cases": 6,
+            "fixed": 6
+          },
+          "func_pm_op_swap": {
+            "cases": 7,
+            "fixed": 1
+          },
+          "func_pm_remove_assign": {
+            "cases": 8,
+            "fixed": 7
+          },
+          "func_pm_remove_cond": {
+            "cases": 2,
+            "fixed": 2
+          },
+          "func_pm_remove_wrapper": {
+            "cases": 2,
+            "fixed": 0
+          }
+        }
+      },
+      {
+        "label": "svaga-repair-llama",
+        "candidate": "llama-3.1-8b",
+        "target_fixed": 23,
+        "cases": 40,
+        "fixed_when_localized": 23,
+        "localized_cases": 30,
+        "regressions": 0,
+        "errors": 0,
+        "seconds_per_fix": 40.2,
+        "set_sha256": "e225726d224e31977560fe7dede8bb414097614e7eb8d9871da9af5e9109c2e7",
+        "by_strategy": {
+          "func_pm_ctrl_invert_if": {
+            "cases": 7,
+            "fixed": 3
+          },
+          "func_pm_op_change": {
+            "cases": 8,
+            "fixed": 5
+          },
+          "func_pm_op_change_const": {
+            "cases": 6,
+            "fixed": 5
+          },
+          "func_pm_op_swap": {
+            "cases": 7,
+            "fixed": 0
+          },
+          "func_pm_remove_assign": {
+            "cases": 8,
+            "fixed": 8
+          },
+          "func_pm_remove_cond": {
+            "cases": 2,
+            "fixed": 2
+          },
+          "func_pm_remove_wrapper": {
+            "cases": 2,
+            "fixed": 0
+          }
+        }
+      },
+      {
+        "label": "svaga-repair-deepseek",
+        "candidate": "deepseek-coder-6.7b",
+        "target_fixed": 22,
+        "cases": 40,
+        "fixed_when_localized": 22,
+        "localized_cases": 30,
+        "regressions": 0,
+        "errors": 0,
+        "seconds_per_fix": 45.9,
+        "set_sha256": "e225726d224e31977560fe7dede8bb414097614e7eb8d9871da9af5e9109c2e7",
+        "by_strategy": {
+          "func_pm_ctrl_invert_if": {
+            "cases": 7,
+            "fixed": 7
+          },
+          "func_pm_op_change": {
+            "cases": 8,
+            "fixed": 5
+          },
+          "func_pm_op_change_const": {
+            "cases": 6,
+            "fixed": 6
+          },
+          "func_pm_op_swap": {
+            "cases": 7,
+            "fixed": 0
+          },
+          "func_pm_remove_assign": {
+            "cases": 8,
+            "fixed": 1
+          },
+          "func_pm_remove_cond": {
+            "cases": 2,
+            "fixed": 2
+          },
+          "func_pm_remove_wrapper": {
+            "cases": 2,
+            "fixed": 1
+          }
+        }
+      },
+      {
+        "label": "qwen2.5-coder:7b-instruct-q8_0",
+        "candidate": null,
+        "target_fixed": 13,
+        "cases": 40,
+        "fixed_when_localized": 13,
+        "localized_cases": 30,
+        "regressions": 0,
+        "errors": 7,
+        "seconds_per_fix": 82.0,
+        "set_sha256": "e225726d224e31977560fe7dede8bb414097614e7eb8d9871da9af5e9109c2e7",
+        "by_strategy": {
+          "func_pm_ctrl_invert_if": {
+            "cases": 7,
+            "fixed": 2
+          },
+          "func_pm_op_change": {
+            "cases": 8,
+            "fixed": 3
+          },
+          "func_pm_op_change_const": {
+            "cases": 6,
+            "fixed": 1
+          },
+          "func_pm_op_swap": {
+            "cases": 7,
+            "fixed": 0
+          },
+          "func_pm_remove_assign": {
+            "cases": 8,
+            "fixed": 7
+          },
+          "func_pm_remove_cond": {
+            "cases": 2,
+            "fixed": 0
+          },
+          "func_pm_remove_wrapper": {
+            "cases": 2,
+            "fixed": 0
+          }
+        }
+      }
+    ],
+    "run": {
+      "candidate": "seed-coder-8b",
+      "base_model": "ByteDance-Seed/Seed-Coder-8B-Instruct",
+      "base_revision": "1c5af72afa21c22c9272a0b60a3a404195e88fcd",
+      "seed": 17,
+      "gold_manifest_sha256": "078d45d0c7f0e3a4fde4942b04b66a7766571b1492f916716e5e89f8250386db",
+      "gpu_hours": 1.429,
+      "eval_loss": 0.0942133367061615,
+      "mlflow_run_id": "cf30a6228f264dc4b314aaf58ad371a4",
+      "epochs_completed": 1,
+      "status": "paused after epoch 1"
+    },
+    "registry": {
+      "name": "svaga-repair",
+      "version": 1,
+      "alias": "champion",
+      "run_id": "9c374c6071644cafa7839404d8f98d34"
+    }
+  }
+}

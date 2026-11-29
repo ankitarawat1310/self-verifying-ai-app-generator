@@ -1,0 +1,54 @@
+{
+  "format": "function_pairs",
+  "source": {
+    "dataset": "SWE-bench/SWE-smith-py",
+    "revision": "77cab9055d42ab4a5c25c89a8f937096db13558e",
+    "limit": 0
+  },
+  "seed": "svaga-298b",
+  "splits": {
+    "train": {
+      "examples": 22862,
+      "repos": 95,
+      "sha256": "19707afb4f2fe0331a7b12852b23909ba3f6ea753d1e2ff17544ab344089b932",
+      "chars_p50": 5212,
+      "chars_p90": 9802
+    },
+    "val": {
+      "examples": 4598,
+      "repos": 20,
+      "sha256": "325b7313adcdbb686e1476f0bf7dd79bb2ea0c06718a50b5dc17dc39a76d7615",
+      "chars_p50": 5793,
+      "chars_p90": 10201
+    },
+    "test": {
+      "examples": 2498,
+      "repos": 15,
+      "sha256": "0818c137869dc9d02c2362cf350e0a3be163eda54fa7f83bc2a7197f2039a601",
+      "chars_p50": 5708,
+      "chars_p90": 10871
+    }
+  },
+  "strategies": {
+    "func_basic": 17564,
+    "func_pm_ctrl_invert_if": 1984,
+    "func_pm_ctrl_shuffle": 1900,
+    "func_pm_op_change_const": 263,
+    "func_pm_op_swap": 518,
+    "func_pm_remove_assign": 2660,
+    "func_pm_remove_loop": 859,
+    "func_pm_remove_wrapper": 357,
+    "lm_rewrite": 903,
+    "func_pm_op_break_chains": 228,
+    "func_pm_op_change": 462,
+    "func_pm_remove_cond": 2260
+  },
+  "exclusions": {
+    "not single-function": 14291,
+    "changed lines are not inside one function": 6119,
+    "buggy and fixed function names differ": 311,
+    "duplicate of an earlier pair": 128,
+    "longer than 28000 characters": 101
+  },
+  "manifest_sha256": "078d45d0c7f0e3a4fde4942b04b66a7766571b1492f916716e5e89f8250386db"
+}

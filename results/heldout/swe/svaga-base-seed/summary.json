@@ -1,0 +1,10 @@
+{
+  "label": "svaga-base-seed",
+  "n": 300,
+  "parsed_rate": 1.0,
+  "changed_rate": 1.0,
+  "ast_exact_rate": 0.1267,
+  "mean_tokens": 1668.0,
+  "mean_seconds": 8.9,
+  "errors": 0
+}

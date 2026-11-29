@@ -1,0 +1,81 @@
+{
+  "repo": "ByteDance-Seed/Seed-Coder-8B-Instruct",
+  "revision": "1c5af72afa21c22c9272a0b60a3a404195e88fcd",
+  "files": [
+    {
+      "rfilename": "config.json",
+      "blobId": "a2eb6258a9d677901a6c00aa7cf1f90e915dc471",
+      "size": 668
+    },
+    {
+      "rfilename": "generation_config.json",
+      "blobId": "091aa8d25245f6d4dd2f87c8b28b97aefa80cc53",
+      "size": 111
+    },
+    {
+      "rfilename": "model-00001-of-00004.safetensors",
+      "blobId": "f56aac4093fc4c7be9410874f28d478e496f057b",
+      "size": 4962001760,
+      "lfs": {
+        "sha256": "af5134c872b72a12b637887937ea68f923bc176611dc18b26c5acf352541dbf6",
+        "size": 4962001760,
+        "pointerSize": 135
+      }
+    },
+    {
+      "rfilename": "model-00002-of-00004.safetensors",
+      "blobId": "24516c6540883b322bd6b160bd5f11d2ba95851a",
+      "size": 4915916160,
+      "lfs": {
+        "sha256": "e018869a85191dbf78bb513400ef3b2ebce27106d2e3ca126c340c1822e356f0",
+        "size": 4915916160,
+        "pointerSize": 135
+      }
+    },
+    {
+      "rfilename": "model-00003-of-00004.safetensors",
+      "blobId": "7d7db3e6be1a0a4d1b36533aba80da044ab31190",
+      "size": 4999819336,
+      "lfs": {
+        "sha256": "3fda397eea66078499d63a9b0b9909e04898a35621b65c14061692db1fd1e28f",
+        "size": 4999819336,
+        "pointerSize": 135
+      }
+    },
+    {
+      "rfilename": "model-00004-of-00004.safetensors",
+      "blobId": "04b1e2f5503e1d9e87f36745f566888cba85db9f",
+      "size": 1623221024,
+      "lfs": {
+        "sha256": "110ec982f64de471c09e08da7ce68fb7afd06b64f252d3ba161d01ebf71687c4",
+        "size": 1623221024,
+        "pointerSize": 135
+      }
+    },
+    {
+      "rfilename": "model.safetensors.index.json",
+      "blobId": "71a5e3b530db91f19211aeff07f218c6411c8392",
+      "size": 23950
+    },
+    {
+      "rfilename": "special_tokens_map.json",
+      "blobId": "443f4723a076f681d9711e1e5ad0c8d3df8457bc",
+      "size": 612
+    },
+    {
+      "rfilename": "tokenizer.json",
+      "blobId": "13d7916ed08e37eda2deb3d2ae32770c62388f7a",
+      "size": 11891696,
+      "lfs": {
+        "sha256": "db6520146c388c495a98bbea62ff6d00c0a8935bed33622e33bb33ec71aaafed",
+        "size": 11891696,
+        "pointerSize": 133
+      }
+    },
+    {
+      "rfilename": "tokenizer_config.json",
+      "blobId": "6c74791481be14e121cd6c3e786abe32dea265fd",
+      "size": 28494
+    }
+  ]
+}

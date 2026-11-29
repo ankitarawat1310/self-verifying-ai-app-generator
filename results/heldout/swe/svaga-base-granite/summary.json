@@ -1,0 +1,10 @@
+{
+  "label": "svaga-base-granite",
+  "n": 300,
+  "parsed_rate": 1.0,
+  "changed_rate": 1.0,
+  "ast_exact_rate": 0.0567,
+  "mean_tokens": 1864.9,
+  "mean_seconds": 11.7,
+  "errors": 0
+}

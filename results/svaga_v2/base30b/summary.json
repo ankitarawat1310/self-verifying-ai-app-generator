@@ -1,0 +1,11 @@
+{
+  "label": "base30b",
+  "n": 15,
+  "parsed_rate": 0.9333,
+  "changed_rate": 0.9333,
+  "ast_exact_rate": 0.6,
+  "mean_tokens": 774.7,
+  "mean_seconds": 6.5,
+  "errors": 0,
+  "check_pass_rate": 0.9333
+}
