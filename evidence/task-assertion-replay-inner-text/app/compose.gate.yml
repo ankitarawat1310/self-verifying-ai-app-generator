@@ -1,0 +1,31 @@
+# Gate override: used only by SVAGA's verification gate, not shipped as the way to run the app.
+# All services sit on an internal network with no outbound access, nothing is published to the host,
+# and the database is thrown away after the run.
+services:
+  db:
+    networks: [gate]
+    volumes: !reset []
+  backend:
+    networks: [gate]
+  frontend:
+    networks: [gate]
+    ports: !reset []
+  tests:
+    build: ./tests
+    profiles: ["gate"]
+    environment:
+      API_URL: http://backend:8000
+      WEB_URL: http://frontend:8080
+      GATE_RESULTS_DIR: /results
+    depends_on:
+      backend:
+        condition: service_healthy
+      frontend:
+        condition: service_started
+    networks: [gate]
+    volumes:
+      - ./.gate-results:/results
+
+networks:
+  gate:
+    internal: true

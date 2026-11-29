@@ -1,0 +1,16 @@
+:root {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #1f2328;
+  background: #f6f8fa;
+}
+body { margin: 0; }
+main { max-width: 880px; margin: 0 auto; padding: 24px; }
+section { background: #fff; border: 1px solid #d0d7de; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+form { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; margin-bottom: 16px; }
+label { display: flex; flex-direction: column; font-size: 13px; gap: 4px; }
+input { padding: 6px 8px; border: 1px solid #d0d7de; border-radius: 6px; font: inherit; }
+button { padding: 6px 12px; border: 1px solid #d0d7de; border-radius: 6px; background: #f6f8fa; cursor: pointer; font: inherit; }
+button[type="submit"] { background: #1f6feb; color: #fff; border-color: #1f6feb; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #eaeef2; }
+.error { color: #cf222e; font-size: 13px; min-height: 18px; }

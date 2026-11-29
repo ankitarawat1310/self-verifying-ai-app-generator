@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.842" timestamp="2026-11-27T07:36:47.188725+00:00" hostname="b6334bdbec60"><testcase classname="test_ui_smoke" name="test_ac_7_validation_and_duplicate_errors" time="0.784"><failure message="ValueError: Unsupported type: &lt;class 'str'&gt;">page = &lt;Page url='http://frontend:8080/'&gt;
+unique = &lt;function unique.&lt;locals&gt;.make at 0x78fdae0b4ee0&gt;
+
+    def test_ac_7_validation_and_duplicate_errors(page, unique):
+        """The form shows clear validation messages for invalid title and priority inputs, and duplicate titles are shown as a duplicate error."""
+        page.goto("/")
+    
+        baseline = page.get_by_test_id("tasks-list").inner_text()
+    
+        # Invalid title: whitespace only
+        page.get_by_test_id("tasks-input-title").fill("   ")
+        page.get_by_test_id("tasks-input-description").fill(unique("desc"))
+        page.get_by_test_id("tasks-input-priority").fill("1")
+        page.get_by_test_id("tasks-input-completed").uncheck()
+        page.get_by_test_id("tasks-submit").click()
+    
+        error = page.get_by_test_id("tasks-error")
+        expect(error).to_be_visible()
+        expect(error).not_to_have_text("")
+    
+        page.reload()
+&gt;       expect(page.get_by_test_id("tasks-list").inner_text()).to_equal(baseline)
+
+test_ui_smoke.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;playwright.sync_api.Expect object at 0x78fdaef8b2b0&gt;
+actual = 'ID\tTitle\tDescription\tPriority\tCompleted\tCreated At\tActions\n22\tPersisted Task-238246d6\tdesc-2808b2f8\t2\ttrue...EditDelete\n1\tWrite project plan\tDraft the initial scope and milestones.\t2\tfalse\t2024-01-31T09:30:00Z\tEditDelete'
+message = None
+
+    def __call__(
+        self, actual: Union[Page, Locator, APIResponse], message: Optional[str] = None
+    ) -&gt; Union[PageAssertions, LocatorAssertions, APIResponseAssertions]:
+        if isinstance(actual, Page):
+            return PageAssertions(
+                PageAssertionsImpl(actual._impl_obj, self._timeout, message=message)
+            )
+        elif isinstance(actual, Locator):
+            return LocatorAssertions(
+                LocatorAssertionsImpl(actual._impl_obj, self._timeout, message=message)
+            )
+        elif isinstance(actual, APIResponse):
+            return APIResponseAssertions(
+                APIResponseAssertionsImpl(
+                    actual._impl_obj, self._timeout, message=message
+                )
+            )
+&gt;       raise ValueError(f"Unsupported type: {type(actual)}")
+E       ValueError: Unsupported type: &lt;class 'str'&gt;
+
+/usr/local/lib/python3.10/dist-packages/playwright/sync_api/__init__.py:142: ValueError</failure></testcase></testsuite></testsuites>

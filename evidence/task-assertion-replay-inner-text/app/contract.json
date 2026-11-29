@@ -1,0 +1,322 @@
+{
+  "version": "1",
+  "spec": {
+    "app_name": "Task Tracker",
+    "summary": "Track tasks with a unique title, optional description, priority, and completion status. Users can list, add, edit, delete, and keep tasks persisted after refresh.",
+    "entities": [
+      {
+        "name": "Task",
+        "plural": "tasks",
+        "fields": [
+          {
+            "name": "title",
+            "type": "string",
+            "required": true,
+            "unique": true,
+            "default": null,
+            "minimum": null,
+            "maximum": null
+          },
+          {
+            "name": "description",
+            "type": "text",
+            "required": false,
+            "unique": false,
+            "default": null,
+            "minimum": null,
+            "maximum": null
+          },
+          {
+            "name": "priority",
+            "type": "integer",
+            "required": true,
+            "unique": false,
+            "default": null,
+            "minimum": 1.0,
+            "maximum": 3.0
+          },
+          {
+            "name": "completed",
+            "type": "boolean",
+            "required": true,
+            "unique": false,
+            "default": null,
+            "minimum": null,
+            "maximum": null
+          }
+        ]
+      }
+    ],
+    "acceptance": [
+      {
+        "id": "AC-1",
+        "kind": "api",
+        "description": "Creating a task with a unique title, an optional description, a priority from 1 to 3, and completed set to false returns 201 with the new task."
+      },
+      {
+        "id": "AC-2",
+        "kind": "api",
+        "description": "Listing tasks returns all saved tasks newest first by id descending."
+      },
+      {
+        "id": "AC-3",
+        "kind": "api",
+        "description": "Updating a task can change its title, description, priority, and completed status, and getting it afterwards shows the saved changes."
+      },
+      {
+        "id": "AC-4",
+        "kind": "api",
+        "description": "Deleting a task returns 204 and getting that task afterwards returns 404."
+      },
+      {
+        "id": "AC-5",
+        "kind": "api",
+        "description": "An empty title, a title with only whitespace, or a priority outside 1 to 3 is rejected with 422."
+      },
+      {
+        "id": "AC-6",
+        "kind": "api",
+        "description": "Submitting a duplicate task title is rejected with 409."
+      },
+      {
+        "id": "AC-7",
+        "kind": "ui",
+        "description": "The form shows clear validation messages for invalid title and priority inputs, and duplicate titles are shown as a duplicate error."
+      },
+      {
+        "id": "AC-8",
+        "kind": "ui",
+        "description": "After adding or editing a task, refreshing the page still shows the saved tasks and their completed status."
+      }
+    ],
+    "theme": {
+      "background": null,
+      "primary": null,
+      "text": null
+    }
+  },
+  "openapi": {
+    "openapi": "3.1.0",
+    "info": {
+      "title": "Task Tracker",
+      "version": "1.0.0",
+      "description": "Track tasks with a unique title, optional description, priority, and completion status. Users can list, add, edit, delete, and keep tasks persisted after refresh."
+    },
+    "paths": {
+      "/api/tasks": {
+        "get": {
+          "operationId": "list_tasks",
+          "responses": {
+            "200": {
+              "description": "All tasks, newest first",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/Task"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "post": {
+          "operationId": "create_tasks",
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskCreate"
+                }
+              }
+            }
+          },
+          "responses": {
+            "201": {
+              "description": "Created",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Task"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation error"
+            },
+            "409": {
+              "description": "A unique field value already exists"
+            }
+          }
+        }
+      },
+      "/api/tasks/{id}": {
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "get": {
+          "operationId": "get_tasks",
+          "responses": {
+            "200": {
+              "description": "Found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Task"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not found"
+            }
+          }
+        },
+        "put": {
+          "operationId": "update_tasks",
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskCreate"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Updated",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Task"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not found"
+            },
+            "422": {
+              "description": "Validation error"
+            },
+            "409": {
+              "description": "A unique field value already exists"
+            }
+          }
+        },
+        "delete": {
+          "operationId": "delete_tasks",
+          "responses": {
+            "204": {
+              "description": "Deleted"
+            },
+            "404": {
+              "description": "Not found"
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "schemas": {
+        "TaskCreate": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "maxLength": 255,
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "priority": {
+              "type": "integer",
+              "minimum": 1.0,
+              "maximum": 3.0
+            },
+            "completed": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "priority",
+            "completed"
+          ]
+        },
+        "Task": {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/TaskCreate"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "created_at": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "id",
+                "created_at"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ddl": "CREATE TABLE IF NOT EXISTS tasks (\n    id SERIAL PRIMARY KEY,\n    title VARCHAR(255) NOT NULL UNIQUE CHECK (length(title) >= 1) CHECK (title ~ '[^[:space:]]'),\n    description TEXT,\n    priority INTEGER NOT NULL CHECK (priority >= 1) CHECK (priority <= 3.0),\n    completed BOOLEAN NOT NULL,\n    created_at TIMESTAMPTZ NOT NULL DEFAULT now()\n);\n",
+  "ui": {
+    "tasks": {
+      "section": "tasks-section",
+      "form": "tasks-form",
+      "inputs": {
+        "title": "tasks-input-title",
+        "description": "tasks-input-description",
+        "priority": "tasks-input-priority",
+        "completed": "tasks-input-completed"
+      },
+      "submit": "tasks-submit",
+      "list": "tasks-list",
+      "row": "tasks-row",
+      "id": "tasks-id",
+      "edit_button": "tasks-edit",
+      "delete_button": "tasks-delete",
+      "error": "tasks-error",
+      "rules": [
+        "Each list row carries the row test id and shows every field value as text.",
+        "Each list row shows the record's id in its own element with data-testid tasks-id (for example the first cell), so a browser test can read it to fill a link field such as customer_id.",
+        "Booleans use a checkbox input; all other fields use a text, number or date input.",
+        "Clicking edit fills the form with the row values; submitting then updates instead of creating.",
+        "After create, update or delete the list refreshes without a page reload.",
+        "Validation errors from the API (422) are shown in the error element.",
+        "Inputs carry no HTML validation attributes (required, min, max, pattern): the API validates, so invalid input reaches it and its error is shown."
+      ]
+    }
+  },
+  "sha256": "a64da9a81b84395112d3f214ecbfe0fdb3053f8b2d5544873acc4cb1a57c9a38"
+}

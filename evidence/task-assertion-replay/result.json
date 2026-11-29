@@ -1,0 +1,43 @@
+{
+  "passed": false,
+  "checks": [
+    {
+      "name": "backend_build",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "frontend_build",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "migrate",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "contract",
+      "passed": true,
+      "detail": "12/12 passed"
+    },
+    {
+      "name": "api_tests",
+      "passed": true,
+      "detail": "9/9 passed"
+    },
+    {
+      "name": "ui_smoke",
+      "passed": false,
+      "detail": "1/2 passed"
+    }
+  ],
+  "failures": [
+    {
+      "nodeid": "test_ui_smoke.py::test_ac_7_validation_and_duplicate_errors",
+      "message": "AssertionError: Locator expected to have text 'ID\tTitle\tDescription\tPriority\tCompleted\tCreated At\tActions\n20\tTask-39551e44\tDescription-08b8b8b8\t1\tfalse\t2026-11-27T07:45:59.602312Z\tEditDelete\n18\tTask-4b327b53\tDescription-04fbbc29\t3\ttrue\t2026-11-27T07:45:59.401495Z\tEditDelete\n17\tTask-9c8ea23e\tDescription-ea45a9ec\t3\ttrue\t2026-11-27T07:45:59.366587Z\tEditDelete\n16\tTask-2a505e5b\tDescription-a0b8fb4d\t1\tfalse\t2026-11-27T07:45:59.362720Z\tEditDelete\n15\tTask-8cf11794\tDescription-690ce21c\t2\tfalse\t2026-11-27T07:45:59.314511Z\tEditDelete\n3\tPrepare release notes\t\t1\tfalse\t2024-01-31T10:30:00Z\tEditDelete\n2\tReview pull requests\tCheck open changes and leave feedback.\t3\ttrue\t2024-01-31T10:00:00Z\tEditDelete\n1\tWrite project plan\tDraft the initial scope and milestones.\t2\tfalse\t2024-01-31T09:30:00Z\tEditDelete'\nActual value: IDTitleDescriptionPriorityCompletedCreated AtActions20Task-39551e44Description-08b8b8b81false2026-11-27T07:45:59.602312ZEditDelete18Task-4b327b53Description-04fbbc293true2026-11-27T07:45:59.401495ZEditDelete17Task-9c8ea23eDescription-ea45a9ec3true2026-11-27T07:45:59.366587ZEditDelete16Task-2a505e5bDescription-a0b8fb4d1false2026-11-27T07:45:59.362720ZEditDelete15Task-8cf11794Description-690ce21c2false2026-11-27T07:45:59.314511ZEditDelete3Prepare release notes1false2024-01-31T10:30:00ZEditDelete2Review pull requestsCheck open changes and leave feedback.3true2024-01-31T10:00:00ZEditDelete1Write project planDraft the initial scope and milestones.2false2024-01-31T09:30:00ZEditDelete \nCall log:\n  - LocatorAssertions.to_have_text with timeout 5000ms\n  -   - waiting for get_by_test_id(\"tasks-list\")\n  -     9 \u00d7 locator resolved to <table data-testid=\"tasks-list\">\u2026</table>\n  -       - unexpected value \"IDTitleDescriptionPriorityCompletedCreated AtActions20Task-39551e44Description-08b8b8b81false2026-11-27T07:45:59.602312ZEditDelete18Task-4b327b53Description-04fbbc293true2026-11-27T07:45:59.401495ZEditDelete17Task-9c8ea23eDescription-ea45a9ec3true2026-11-27T07:45:59.366587ZEditDelete16Task-2a505e5bDescription-a0b8fb4d1false2026-11-27T07:45:59.362720ZEditDelete15Task-8cf11794Description-690ce21c2false2026-11-27T07:45:59.314511ZEditDelete3Prepare release notes1false2024-01-31T10:30:00ZEditDelete2Review pull requestsCheck open changes and leave feedback.3true2024-01-31T10:00:00ZEditDelete1Write project planDraft the initial scope and milestones.2false2024-01-31T09:30:00ZEditDelete\"\npage = <Page url='http://frontend:8080/'>\nunique = <function unique.<locals>.make at 0x7435525d8ee0>\n\n    def test_ac_7_validation_and_duplicate_errors(page, unique):\n        \"\"\"The form shows clear validation messages for invalid title and priority inputs, and duplicate titles are shown as a duplicate error.\"\"\"\n        page.goto(\"/\")\n    \n        baseline = page.get_by_test_id(\"tasks-list\").inner_text()\n    \n        # Invalid title: whitespace only\n        page.get_by_test_id(\"tasks-input-title\").fill(\"   \")\n        page.get_by_test_id(\"tasks-input-description\").fill(unique(\"desc\"))\n    "
+    }
+  ],
+  "infra_error": null,
+  "flaky": []
+}

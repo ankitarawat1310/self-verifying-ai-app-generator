@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="5.959" timestamp="2026-11-27T07:46:02.417009+00:00" hostname="3721686a9168"><testcase classname="test_ui_smoke" name="test_ac_7_validation_and_duplicate_errors" time="5.440"><failure message="AssertionError: Locator expected to have text 'ID&#09;Title&#09;Description&#09;Priority&#09;Completed&#09;Created At&#09;Actions&#10;20&#09;Task-39551e44&#09;Description-08b8b8b8&#09;1&#09;false&#09;2026-11-27T07:45:59.602312Z&#09;EditDelete&#10;18&#09;Task-4b327b53&#09;Description-04fbbc29&#09;3&#09;true&#09;2026-11-27T07:45:59.401495Z&#09;EditDelete&#10;17&#09;Task-9c8ea23e&#09;Description-ea45a9ec&#09;3&#09;true&#09;2026-11-27T07:45:59.366587Z&#09;EditDelete&#10;16&#09;Task-2a505e5b&#09;Description-a0b8fb4d&#09;1&#09;false&#09;2026-11-27T07:45:59.362720Z&#09;EditDelete&#10;15&#09;Task-8cf11794&#09;Description-690ce21c&#09;2&#09;false&#09;2026-11-27T07:45:59.314511Z&#09;EditDelete&#10;3&#09;Prepare release notes&#09;&#09;1&#09;false&#09;2024-01-31T10:30:00Z&#09;EditDelete&#10;2&#09;Review pull requests&#09;Check open changes and leave feedback.&#09;3&#09;true&#09;2024-01-31T10:00:00Z&#09;EditDelete&#10;1&#09;Write project plan&#09;Draft the initial scope and milestones.&#09;2&#09;false&#09;2024-01-31T09:30:00Z&#09;EditDelete'&#10;Actual value: IDTitleDescriptionPriorityCompletedCreated AtActions20Task-39551e44Description-08b8b8b81false2026-11-27T07:45:59.602312ZEditDelete18Task-4b327b53Description-04fbbc293true2026-11-27T07:45:59.401495ZEditDelete17Task-9c8ea23eDescription-ea45a9ec3true2026-11-27T07:45:59.366587ZEditDelete16Task-2a505e5bDescription-a0b8fb4d1false2026-11-27T07:45:59.362720ZEditDelete15Task-8cf11794Description-690ce21c2false2026-11-27T07:45:59.314511ZEditDelete3Prepare release notes1false2024-01-31T10:30:00ZEditDelete2Review pull requestsCheck open changes and leave feedback.3true2024-01-31T10:00:00ZEditDelete1Write project planDraft the initial scope and milestones.2false2024-01-31T09:30:00ZEditDelete &#10;Call log:&#10;  - LocatorAssertions.to_have_text with timeout 5000ms&#10;  -   - waiting for get_by_test_id(&quot;tasks-list&quot;)&#10;  -     9 × locator resolved to &lt;table data-testid=&quot;tasks-list&quot;&gt;…&lt;/table&gt;&#10;  -       - unexpected value &quot;IDTitleDescriptionPriorityCompletedCreated AtActions20Task-39551e44Description-08b8b8b81false2026-11-27T07:45:59.602312ZEditDelete18Task-4b327b53Description-04fbbc293true2026-11-27T07:45:59.401495ZEditDelete17Task-9c8ea23eDescription-ea45a9ec3true2026-11-27T07:45:59.366587ZEditDelete16Task-2a505e5bDescription-a0b8fb4d1false2026-11-27T07:45:59.362720ZEditDelete15Task-8cf11794Description-690ce21c2false2026-11-27T07:45:59.314511ZEditDelete3Prepare release notes1false2024-01-31T10:30:00ZEditDelete2Review pull requestsCheck open changes and leave feedback.3true2024-01-31T10:00:00ZEditDelete1Write project planDraft the initial scope and milestones.2false2024-01-31T09:30:00ZEditDelete&quot;">page = &lt;Page url='http://frontend:8080/'&gt;
+unique = &lt;function unique.&lt;locals&gt;.make at 0x7435525d8ee0&gt;
+
+    def test_ac_7_validation_and_duplicate_errors(page, unique):
+        """The form shows clear validation messages for invalid title and priority inputs, and duplicate titles are shown as a duplicate error."""
+        page.goto("/")
+    
+        baseline = page.get_by_test_id("tasks-list").inner_text()
+    
+        # Invalid title: whitespace only
+        page.get_by_test_id("tasks-input-title").fill("   ")
+        page.get_by_test_id("tasks-input-description").fill(unique("desc"))
+        page.get_by_test_id("tasks-input-priority").fill("1")
+        page.get_by_test_id("tasks-input-completed").uncheck()
+        page.get_by_test_id("tasks-submit").click()
+    
+        error = page.get_by_test_id("tasks-error")
+        expect(error).to_be_visible()
+        expect(error).not_to_have_text("")
+    
+        page.reload()
+&gt;       expect(page.get_by_test_id("tasks-list")).to_have_text(baseline)
+E       AssertionError: Locator expected to have text 'ID	Title	Description	Priority	Completed	Created At	Actions
+E       20	Task-39551e44	Description-08b8b8b8	1	false	2026-11-27T07:45:59.602312Z	EditDelete
+E       18	Task-4b327b53	Description-04fbbc29	3	true	2026-11-27T07:45:59.401495Z	EditDelete
+E       17	Task-9c8ea23e	Description-ea45a9ec	3	true	2026-11-27T07:45:59.366587Z	EditDelete
+E       16	Task-2a505e5b	Description-a0b8fb4d	1	false	2026-11-27T07:45:59.362720Z	EditDelete
+E       15	Task-8cf11794	Description-690ce21c	2	false	2026-11-27T07:45:59.314511Z	EditDelete
+E       3	Prepare release notes		1	false	2024-01-31T10:30:00Z	EditDelete
+E       2	Review pull requests	Check open changes and leave feedback.	3	true	2024-01-31T10:00:00Z	EditDelete
+E       1	Write project plan	Draft the initial scope and milestones.	2	false	2024-01-31T09:30:00Z	EditDelete'
+E       Actual value: IDTitleDescriptionPriorityCompletedCreated AtActions20Task-39551e44Description-08b8b8b81false2026-11-27T07:45:59.602312ZEditDelete18Task-4b327b53Description-04fbbc293true2026-11-27T07:45:59.401495ZEditDelete17Task-9c8ea23eDescription-ea45a9ec3true2026-11-27T07:45:59.366587ZEditDelete16Task-2a505e5bDescription-a0b8fb4d1false2026-11-27T07:45:59.362720ZEditDelete15Task-8cf11794Description-690ce21c2false2026-11-27T07:45:59.314511ZEditDelete3Prepare release notes1false2024-01-31T10:30:00ZEditDelete2Review pull requestsCheck open changes and leave feedback.3true2024-01-31T10:00:00ZEditDelete1Write project planDraft the initial scope and milestones.2false2024-01-31T09:30:00ZEditDelete 
+E       Call log:
+E         - LocatorAssertions.to_have_text with timeout 5000ms
+E         -   - waiting for get_by_test_id("tasks-list")
+E         -     9 × locator resolved to &lt;table data-testid="tasks-list"&gt;…&lt;/table&gt;
+E         -       - unexpected value "IDTitleDescriptionPriorityCompletedCreated AtActions20Task-39551e44Description-08b8b8b81false2026-11-27T07:45:59.602312ZEditDelete18Task-4b327b53Description-04fbbc293true2026-11-27T07:45:59.401495ZEditDelete17Task-9c8ea23eDescription-ea45a9ec3true2026-11-27T07:45:59.366587ZEditDelete16Task-2a505e5bDescription-a0b8fb4d1false2026-11-27T07:45:59.362720ZEditDelete15Task-8cf11794Description-690ce21c2false2026-11-27T07:45:59.314511ZEditDelete3Prepare release notes1false2024-01-31T10:30:00ZEditDelete2Review pull requestsCheck open changes and leave feedback.3true2024-01-31T10:00:00ZEditDelete1Write project planDraft the initial scope and milestones.2false2024-01-31T09:30:00ZEditDelete"
+
+test_ui_smoke.py:26: AssertionError</failure></testcase><testcase classname="test_ui_smoke" name="test_ac_8_persist_after_refresh" time="0.461" /></testsuite></testsuites>
