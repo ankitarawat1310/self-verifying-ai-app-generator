@@ -29,7 +29,7 @@ TABLE = f"{CATALOG}.{SCHEMA}." + ("swe_smith_py" if SAMPLE_SIZE == 0 else "swe_s
 
 # Pin: record the commit sha of the dataset at load time. Every later notebook reads it from the manifest.
 info = HfApi().dataset_info(DATASET)
-REVISION = info.sha
+REVISION = "77cab9055d42ab4a5c25c89a8f937096db13558e"  # pinned (docs/ml/data-pins.md); was: info.sha
 print("dataset", DATASET, "revision", REVISION)
 
 # COMMAND ----------
