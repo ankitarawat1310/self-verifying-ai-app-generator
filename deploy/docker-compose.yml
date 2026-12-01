@@ -41,7 +41,8 @@ services:
       SVAGA_REPAIR_URL: http://repair:8100
       SVAGA_PREVIEW: ${SVAGA_PREVIEW:-0}
       SVAGA_PREVIEW_MINUTES: ${SVAGA_PREVIEW_MINUTES:-45}
-      SVAGA_PREVIEW_HOST: ${SVAGA_DOMAIN:-localhost}
+      SVAGA_PREVIEW_HOST: ${SVAGA_PREVIEW_HOST:-${SVAGA_DOMAIN:-localhost}}
+      SVAGA_PREVIEW_BIND: ${SVAGA_PREVIEW_BIND:-127.0.0.1}
       # Docker runs the gate's containers next to this one, so run folders must have the same path on the host.
       SVAGA_RUNS_DIR: /srv/svaga-runs
     volumes:
