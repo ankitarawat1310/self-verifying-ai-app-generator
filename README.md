@@ -61,9 +61,9 @@ Model weights are distributed separately and are excluded from Git. A Hugging Fa
 | `docs/` | Runbooks, deployment notes, model decisions, and implementation notes |
 | `legacy/` | Earlier project implementations retained for reference |
 
-## Local setup on Windows
+## Deployment: set up and run the platform
 
-Run the following PowerShell commands from the repository root.
+The steps below run the platform on a Windows machine and exercise its core functionality. Run the PowerShell commands from the repository root.
 
 ### Prerequisites
 
@@ -147,7 +147,7 @@ Run each command in its own PowerShell terminal from the repository root. The da
 .\start-platform.ps1 -Service web
 ```
 
-Open **http://localhost:3000** and sign in with your configured admin account. Select the generation and repair models, describe a small app, and choose **Generate and verify**.
+Open **http://localhost:3000** and sign in with the administrator email and password configured in `.env`.
 
 Check the services with:
 
@@ -157,6 +157,35 @@ Invoke-RestMethod http://localhost:8100/models
 ```
 
 The platform health response covers the API, database, and worker liveness. It does not prove that model inference works. The repair `/models` endpoint confirms that enabled models are visible to the repair service; a successful generation and a planted-bug repair run exercise the complete path.
+
+### Generate and verify your first app
+
+1. Open **New run** in the platform.
+2. Select `svaga-qwen3-coder:30b` as the generation model and `svaga-repair-seed-v2` as the Python repair model.
+3. Enter this example request:
+
+   > Inventory tracker: items with name and quantity; list, add, edit, delete.
+
+4. Leave **Demo: plant a bug** unchecked for the first run, then click **Generate and verify**.
+5. Follow the Thinking panel as the pipeline creates the contract, writes tests, builds the application, and runs verification. If an eligible failure occurs, the pipeline attempts a repair within its configured budget.
+6. When the run shows **succeeded**, click **Download app ZIP**. A failed or blocked run does not produce a verified downloadable app.
+7. Open **History** to return to the run and review its results.
+
+### Exercise the repair functionality
+
+Create another run with the same request and model selections, this time checking **Demo: plant a bug** before submitting. This deliberately introduces a backend defect so the repair flow can be exercised. Review the Thinking panel for the failing check, repair attempt, and subsequent verification result. Confirm the final status and repair-round count rather than assuming the repair succeeded.
+
+### Open a live preview
+
+To enable previews, set `SVAGA_PREVIEW=1` in `.env`, then stop the API terminal with **Ctrl+C** and restart it:
+
+```powershell
+.\start-platform.ps1 -Service api
+```
+
+Open a successful run and click **Start preview**. Open the preview URL provided by the platform and try adding, editing, and deleting inventory items. Preview data is temporary and is removed when the preview stops. Download the ZIP for a separate installation with its own persistent data.
+
+The preview uses a separate local port. These instructions assume the browser and platform are on the same machine; a remote server needs additional routing or port forwarding for that preview port.
 
 ### Try the recorded fixture without model inference
 
@@ -169,36 +198,6 @@ With dependencies installed and Docker running, this CLI command exercises the i
 Use a fresh output directory for another attempt. The fixture uses recorded responses, not live model inference; initial Docker image downloads still require network access. A successful run writes `bundle.zip` and `events.jsonl` into the output directory.
 
 For a fixture-backed web demonstration, set `SVAGA_LLM_FIXTURE=inventory` in `.env` and restart the API. Remove it and restart again before evaluating real models. The CLI reads its process environment; unlike the startup scripts, it does not automatically load `.env`.
-
-## Deployment
-
-The checked-in [deployment Compose file](deploy/docker-compose.yml) describes a Linux GPU host running PostgreSQL, the API/workers, repair API, Ollama, web UI, and Caddy. It requires Docker access for the verification gate and NVIDIA GPU support for its Ollama service. It is not a ready-made CPU-only deployment.
-
-On that host, start by copying the deployment environment template:
-
-```bash
-cp deploy/.env.example deploy/.env
-```
-
-Before launching, configure the domain, secrets, administrator account, and model routing in `deploy/.env`. The deployment template includes optional OpenAI hybrid settings. For Ollama-only operation, clear `SVAGA_PLANNER_MODEL`, `SVAGA_PLANNER_BASE_URL`, and `OPENAI_API_KEY`, and restrict `SVAGA_ENABLED_GENERATION_MODELS` to `svaga-qwen3-coder:30b`.
-
-```bash
-docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build
-```
-
-Provision both model names inside the model server before submitting runs; starting the containers does not download or import the weights. The Compose file mounts `ollama/` at `/modelfiles` and `deploy/models/` at `/models` for this purpose. Public HTTPS requires a hostname resolving to the server and reachable ports 80 and 443. The platform health endpoint is `https://<your-domain>/api/health`.
-
-The team's [deployment and restart notes](docs/deployment-notes.md) document a separate DigitalOcean platform VM with Ollama hosted on RunPod. For separate model hosting, configure **both** `SVAGA_LLM_BASE_URL` and `REPAIR_LLM_BASE_URL`; the checked-in Compose file defaults the repair endpoint to its internal Ollama service. Running without that bundled GPU service requires an adapted Compose configuration. Protect remote model access with a private connection or authenticated transport.
-
-An AWS platform VM can use the same separation of platform and model hosting, but an SSH-forwarded laptop Ollama endpoint remains dependent on the laptop and tunnel. Public website access alone does not remove that dependency. See [deployment details](deploy/README.md) for the container layout and isolation boundaries.
-
-### Previews, persistence, and isolation
-
-- Live previews are temporary and start only from successful bundles. Their databases are discarded when previews stop.
-- Preview ports bind to loopback by default. A remote preview needs an explicit tunnel or appropriately secured routing; forwarding only the platform port does not forward preview ports.
-- Preserve the platform PostgreSQL data and `/srv/svaga-runs` when moving or rebuilding the deployment. Model files and platform data are separate backups.
-- The API mounts the host Docker socket to run generated-app containers. This gives the trusted platform powerful access to the host; use a dedicated host and keep generated code inside the gate containers.
-- The Docker gate uses internal runtime networks, non-root containers, and throwaway databases. These controls do not make the entire platform a security boundary against arbitrary hostile code. The local gate is for trusted development and CI only.
 
 ## Verify a downloaded application
 
@@ -233,14 +232,3 @@ For web checks, run from `platform/web`:
 npm run typecheck
 npm run build
 ```
-
-## Troubleshooting
-
-| Symptom | Check |
-| --- | --- |
-| Model list is empty or Ollama cannot be reached | Verify the endpoint from the machine/container making the request, `ollama list`, and the model allowlists. `localhost` inside a container refers to that container. |
-| A run remains queued | Check `SVAGA_START_WORKER`, the health endpoint's `workers_alive` field, and API logs. |
-| Live preview is disabled | Set `SVAGA_PREVIEW=1` and restart/recreate the API service. |
-| Preview URL refuses the connection | Confirm the preview is still running and its assigned port is reachable through the intended tunnel or routing. |
-| Docker rejects Compose override tags | Update Docker Compose to a version supporting `!reset` and `!override`. |
-| Generation or verification fails | Inspect the Thinking panel, run events, saved model responses, and gate evidence; a healthy platform does not guarantee a successful generation. |
